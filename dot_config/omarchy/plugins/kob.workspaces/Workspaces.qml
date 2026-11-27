@@ -14,7 +14,8 @@ BarWidget {
   // block of ten per monitor: 1-10, 11-20, and so on (see
   // default/hypr/monitor-workspaces.lua). Each bar shows its own monitor's block,
   // numbered 1-10, and the one that monitor shows, whichever monitor has focus.
-  readonly property int slots: 10
+  readonly property string numerals: "一二三四五六七八九十"
+  readonly property int slots: numerals.length
 
   readonly property var monitor: {
     var window = root.QsWindow.window
@@ -75,26 +76,22 @@ BarWidget {
     return null
   }
 
-  // The first five of the monitor's own, and any of the rest that exist. After
-  // them come workspaces that are only visiting: those of a monitor that is
-  // unplugged, which had no room to join this one's.
+  // Show all ten local slots, followed by visiting workspaces.
   function workspaceIds() {
     var base = root.block * root.slots
-    var ids = [base + 1, base + 2, base + 3, base + 4, base + 5]
+    var ids = []
+    for (var slot = 1; slot <= root.slots; slot++) ids.push(base + slot)
     var guests = []
     var values = Hyprland.workspaces.values
 
     for (var i = 0; i < values.length; i++) {
       var id = values[i].id
       if (id <= 0) continue
-      if (root.blockOf(id) === root.block) {
-        if (ids.indexOf(id) === -1) ids.push(id)
-      } else if (values[i].monitor && values[i].monitor.name === root.monitorName) {
+      if (root.blockOf(id) !== root.block && values[i].monitor && values[i].monitor.name === root.monitorName) {
         guests.push(id)
       }
     }
 
-    ids.sort(function(left, right) { return left - right })
     guests.sort(function(left, right) { return left - right })
     return ids.concat(guests)
   }
@@ -272,7 +269,7 @@ BarWidget {
         bar: root.bar
         // KeePassXC is assigned to global workspace 15 in hypr/looknfeel.lua.
         // Outline when inactive; solid when selected, without an accent tint.
-        text: modelData === 15 ? (shown ? "\udb80\udf06" : "\udb83\uddd6") : (shown ? root.modeGlyph(root.activeMode) : (slot === root.slots ? "0" : String(slot)))
+        text: modelData === 15 ? (shown ? "\udb80\udf06" : "\udb83\uddd6") : (shown ? root.modeGlyph(root.activeMode) : root.numerals.charAt(slot - 1))
         tooltipText: modelData === 15 ? "KeePassXC · Workspace 15" : ""
         active: modelData === 15 && shown
         useActiveColor: modelData !== 15
