@@ -267,12 +267,17 @@ BarWidget {
         Layout.topMargin: firstGuest && root.vertical ? Style.space(6) : 0
 
         bar: root.bar
-        // KeePassXC is assigned to global workspace 15 in hypr/looknfeel.lua.
-        // Outline when inactive; solid when selected, without an accent tint.
-        text: modelData === 15 ? (shown ? "\udb80\udf06" : "\udb83\uddd6") : (shown ? root.modeGlyph(root.activeMode) : root.numerals.charAt(slot - 1))
-        tooltipText: modelData === 15 ? "KeePassXC · Workspace 15" : ""
-        active: modelData === 15 && shown
-        useActiveColor: modelData !== 15
+        // Global workspace assignments come from hypr/looknfeel.lua.
+        readonly property bool isObsidian: modelData === 11
+        readonly property bool isKeePass: modelData === 15
+        text: {
+          if (isObsidian) return shown ? "󰠮" : "󰺿"
+          if (isKeePass) return shown ? "󰌆" : "󰷖"
+          return shown ? root.modeGlyph(root.activeMode) : root.numerals.charAt(slot - 1)
+        }
+        tooltipText: isObsidian ? "Obsidian · Workspace 11" : (isKeePass ? "KeePassXC · Workspace 15" : "")
+        active: (isObsidian || isKeePass) && shown
+        useActiveColor: !isObsidian && !isKeePass
         opacity: occupied || shown ? 1 : 0.5
         horizontalMargin: 6
         verticalPadding: 6
