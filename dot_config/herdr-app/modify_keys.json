@@ -5,10 +5,13 @@ import sys
 original = sys.stdin.read()
 keys = json.loads(original)
 global_keys = keys.setdefault("global", {})
-binding = "mod.open:lazygit-popup"
+bindings = {
+    "alt-g": "mod.open:lazygit-popup",
+    "alt-y": "mod.open:yazi-popup",
+}
 
-if global_keys.get("alt-g") == binding:
+if all(global_keys.get(key) == command for key, command in bindings.items()):
     sys.stdout.write(original)
 else:
-    global_keys["alt-g"] = binding
+    global_keys.update(bindings)
     sys.stdout.write(json.dumps(keys, indent=2, ensure_ascii=False) + "\n")

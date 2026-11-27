@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Yazi",
+  "overlay": { "kind": "dialog", "width": 250 },
+  "palette": [
+    { "title": "Open Yazi", "command": "mod.open", "args": { "name": "yazi-popup" } }
+  ]
+}
