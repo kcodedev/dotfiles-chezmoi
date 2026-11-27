@@ -1,0 +1,4 @@
+{{- /* Let Herdr Desktop create the complete default keymap on first launch. */ -}}
+{{- if not (stat (joinPath .chezmoi.destDir ".config/herdr-app/keys.json")) }}
+.config/herdr-app/keys.json
+{{- end }}

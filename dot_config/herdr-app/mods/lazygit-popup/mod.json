@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Lazygit",
+  "overlay": { "kind": "dialog", "width": 250 },
+  "palette": [
+    { "title": "Open Lazygit", "command": "mod.open", "args": { "name": "lazygit-popup" } }
+  ]
+}

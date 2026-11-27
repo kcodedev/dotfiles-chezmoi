@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+import json
+import sys
+
+original = sys.stdin.read()
+keys = json.loads(original)
+global_keys = keys.setdefault("global", {})
+binding = "mod.open:lazygit-popup"
+
+if global_keys.get("alt-g") == binding:
+    sys.stdout.write(original)
+else:
+    global_keys["alt-g"] = binding
+    sys.stdout.write(json.dumps(keys, indent=2, ensure_ascii=False) + "\n")
