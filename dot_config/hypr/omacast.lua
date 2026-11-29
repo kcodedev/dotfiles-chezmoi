@@ -1,5 +1,5 @@
--- Replace the default Apps shortcut with Omacast.
-o.rebind("SUPER + ALT + SPACE", "Omacast launcher", hl.dsp.global("omacast:toggle"), { submap_universal = true })
+o.rebind("SUPER + SPACE", "Omacast launcher", hl.dsp.global("omacast:toggle"), { submap_universal = true })
+o.rebind("SUPER + ALT + SPACE", "Omarchy menu", { menu = "root" })
 
 -- While Omacast is open, this submap lets Super+J/K reach the launcher.
 hl.define_submap("omacast", function()
