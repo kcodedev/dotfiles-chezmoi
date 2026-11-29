@@ -103,7 +103,8 @@
     "position": "top"
   },
   "dock": {
-    "position": "bottom"
+    "position": "bottom",
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,
@@ -117,5 +118,8 @@
       "id": "typecraft.omacast"
     }
   ],
-  "version": 1
+  "version": 1,
+  "disabledPlugins": [
+    "omarchy.dock"
+  ]
 }

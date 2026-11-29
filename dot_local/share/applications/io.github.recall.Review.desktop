@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Recall
+Comment=Review flashcards from your Obsidian vault
+Exec=/home/kob/Repos/recall/bin/recall-gtk --gui
+Icon=accessories-dictionary
+Terminal=false
+Categories=Education;
+Keywords=flashcards;review;Obsidian;

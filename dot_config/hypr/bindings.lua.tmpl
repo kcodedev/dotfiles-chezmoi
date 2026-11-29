@@ -42,6 +42,8 @@ o.bind("SUPER + SHIFT + D", "DBeaver", { launch = "dbeaver", focus = "dbeaver" }
 hl.unbind("SUPER + SHIFT + O")
 o.bind("SUPER + SHIFT + O", "Obsidian", home .. "/.local/bin/obsidian-launch-or-focus")
 
+o.bind("SUPER + SHIFT + R", "Recall", { launch = "io.github.recall.Review.desktop", focus = "^io[.]github[.]recall[.]Review$" })
+
 bind_script("SUPER + SHIFT + H", "Herdr on workspace 1", "kc-herdr-workspace-1")
 
 -- Disable Omarchy's packaged 1Password binding after removing the app.
