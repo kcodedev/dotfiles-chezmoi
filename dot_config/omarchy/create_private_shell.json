@@ -70,7 +70,12 @@
           "id": "omarchy.dropbox"
         },
         {
-          "id": "omarchy.agents"
+          "id": "omarchy.agents",
+          "providers": {
+            "codex": {
+              "enabled": false
+            }
+          }
         },
         {
           "id": "omarchy.bluetooth"
