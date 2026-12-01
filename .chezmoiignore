@@ -2,3 +2,5 @@
 {{- if not (stat (joinPath .chezmoi.destDir ".config/herdr-app/keys.json")) }}
 .config/herdr-app/keys.json
 {{- end }}
+
+README.md
