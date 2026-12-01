@@ -3,6 +3,7 @@ alias q='exit'
 alias c='clear'
 alias cls='clear; ls'
 alias lg='lazygit'
+alias hx='helix'
 alias e='nvim "$(find | fzf --preview "cat {}")"'
 
 # Notifications
