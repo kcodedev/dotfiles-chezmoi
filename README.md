@@ -17,4 +17,5 @@ chezmoi apply
 `chezmoi apply` also installs third-party Omarchy plugins once, from
 `.chezmoiscripts/run_once_after_install-omarchy-plugins.sh`. Add new plugins
 there and put their bar placement in `shell.json`. Update plugins with
-`omarchy plugin update --yes`.
+`omarchy plugin update --yes`, then rebuild omacast's search helper with
+`~/.config/omarchy/plugins/typecraft.omacast/bin/build-search`.

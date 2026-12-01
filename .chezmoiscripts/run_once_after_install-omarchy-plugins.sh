@@ -11,3 +11,9 @@ install_plugin() {
 }
 
 install_plugin typecraft.omacast https://github.com/typecraft-dev/oma-cast.git
+
+# omacast's native search helper keeps typing responsive; without it, matching
+# runs on the shell's UI thread. Rebuild after `omarchy plugin update`.
+if command -v cargo >/dev/null 2>&1; then
+    "$HOME/.config/omarchy/plugins/typecraft.omacast/bin/build-search"
+fi
