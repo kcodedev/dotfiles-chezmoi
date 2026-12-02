@@ -267,10 +267,11 @@ BarWidget {
         Layout.topMargin: firstGuest && root.vertical ? Style.space(6) : 0
 
         bar: root.bar
-        // Global workspace assignments come from hypr/looknfeel.lua.
-        readonly property bool isObsidian: modelData === 11
-        readonly property bool isRecall: modelData === 12
-        readonly property bool isKeePass: modelData === 15
+        // Global workspace assignments come from hypr/looknfeel.lua. They live in
+        // the 90s so no monitor's block of ten (1-10, 11-20, ...) ever claims them.
+        readonly property bool isObsidian: modelData === 91
+        readonly property bool isRecall: modelData === 92
+        readonly property bool isKeePass: modelData === 95
         readonly property bool isPinned: isObsidian || isRecall || isKeePass
         text: {
           if (isObsidian) return shown ? "󰠮" : "󰺿"
@@ -278,7 +279,7 @@ BarWidget {
           if (isKeePass) return shown ? "󰌆" : "󰷖"
           return shown ? root.modeGlyph(root.activeMode) : root.numerals.charAt(slot - 1)
         }
-        tooltipText: isObsidian ? "Obsidian · Workspace 11" : (isRecall ? "Recall · Workspace 12" : (isKeePass ? "KeePassXC · Workspace 15" : ""))
+        tooltipText: isObsidian ? "Obsidian · Workspace 91" : (isRecall ? "Recall · Workspace 92" : (isKeePass ? "KeePassXC · Workspace 95" : ""))
         active: isPinned && shown
         useActiveColor: !isPinned
         opacity: occupied || shown ? 1 : 0.5
