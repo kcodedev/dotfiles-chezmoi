@@ -269,15 +269,18 @@ BarWidget {
         bar: root.bar
         // Global workspace assignments come from hypr/looknfeel.lua.
         readonly property bool isObsidian: modelData === 11
+        readonly property bool isRecall: modelData === 12
         readonly property bool isKeePass: modelData === 15
+        readonly property bool isPinned: isObsidian || isRecall || isKeePass
         text: {
           if (isObsidian) return shown ? "󰠮" : "󰺿"
+          if (isRecall) return shown ? "󰘸" : "󰘹"
           if (isKeePass) return shown ? "󰌆" : "󰷖"
           return shown ? root.modeGlyph(root.activeMode) : root.numerals.charAt(slot - 1)
         }
-        tooltipText: isObsidian ? "Obsidian · Workspace 11" : (isKeePass ? "KeePassXC · Workspace 15" : "")
-        active: (isObsidian || isKeePass) && shown
-        useActiveColor: !isObsidian && !isKeePass
+        tooltipText: isObsidian ? "Obsidian · Workspace 11" : (isRecall ? "Recall · Workspace 12" : (isKeePass ? "KeePassXC · Workspace 15" : ""))
+        active: isPinned && shown
+        useActiveColor: !isPinned
         opacity: occupied || shown ? 1 : 0.5
         horizontalMargin: 6
         verticalPadding: 6
