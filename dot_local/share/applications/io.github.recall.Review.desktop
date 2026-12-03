@@ -2,7 +2,7 @@
 Type=Application
 Name=Recall
 Comment=Review flashcards from your Obsidian vault
-Exec=/home/kob/Repos/recall/bin/recall-gtk --gui
+Exec=/home/kob/Repos/recall/bin/recall
 Icon=accessories-dictionary
 Terminal=false
 Categories=Education;
