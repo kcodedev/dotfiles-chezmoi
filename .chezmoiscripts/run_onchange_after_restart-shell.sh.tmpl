@@ -1,0 +1,18 @@
+#!/bin/bash
+# Restart the Omarchy shell (bar) after `chezmoi apply` / `chezmoi update`
+# changes a local plugin. The shell's live plugin reload doesn't pick up new
+# code for a plugin that's already loaded, so only a restart applies it.
+#
+# chezmoi reruns this script whenever these hashes change.
+# plugins: {{ range (glob (joinPath .chezmoi.sourceDir "dot_config/omarchy/plugins/**")) }}{{ if not (stat .).isDir }}{{ include . | sha256sum | trunc 12 }} {{ end }}{{ end }}
+
+set -u
+
+# Only inside a running Hyprland session (not over SSH or on first install).
+[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || exit 0
+
+if command -v omarchy >/dev/null 2>&1; then
+    omarchy restart shell >/dev/null 2>&1 || true
+fi
+
+exit 0

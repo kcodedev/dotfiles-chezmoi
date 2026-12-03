@@ -1,0 +1,31 @@
+#!/bin/bash
+# Reload the running desktop after `chezmoi apply` / `chezmoi update` changes
+# the files it reads. chezmoi writes files by atomic rename, which file
+# watchers like Hyprland's can miss, so reload explicitly. Bar plugins are
+# handled by run_onchange_after_restart-shell.sh.tmpl.
+#
+# chezmoi reruns this script whenever the hashes below change, i.e. when any
+# of these files change in the source state.
+#
+# hypr:         {{ range (glob (joinPath .chezmoi.sourceDir "dot_config/hypr/**")) }}{{ if not (stat .).isDir }}{{ include . | sha256sum | trunc 12 }} {{ end }}{{ end }}
+# applications: {{ range (glob (joinPath .chezmoi.sourceDir "dot_local/share/applications/**")) }}{{ if not (stat .).isDir }}{{ include . | sha256sum | trunc 12 }} {{ end }}{{ end }}
+
+set -u
+
+# Only reload inside a running Hyprland session (not over SSH or on first install).
+[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || exit 0
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database "$HOME/.local/share/applications" || true
+fi
+
+if command -v hyprctl >/dev/null 2>&1; then
+    hyprctl reload >/dev/null || true
+    errors=$(hyprctl configerrors 2>/dev/null)
+    if [ -n "$errors" ] && [ "$errors" != "no errors" ]; then
+        echo "Hyprland config errors:" >&2
+        echo "$errors" >&2
+    fi
+fi
+
+exit 0
